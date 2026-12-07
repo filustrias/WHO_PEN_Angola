@@ -29,7 +29,7 @@ const grupos = [...new Set(blocos.filter((b) => b.grupo).map((b) => b.grupo))].m
 });
 const linhaMarcos = LINHA_INICIAL + faixas.length;
 
-const ROTULO_ESTADO = { realizado: 'Realizado', 'em-andamento': 'Em andamento', atrasado: 'Atrasado' } as const;
+const ROTULO_ESTADO = { realizado: 'Realizado', 'em-andamento': 'Em andamento', atrasado: 'Atrasado', 'nao-realizado': 'Não realizado' } as const;
 const etapaDe = (meia: number) => blocos.find((e) => e.faixa === 'etapa' && meia >= e.inicio.meiaInicio && meia <= e.fim.meiaFim);
 const totalMarcos = linhas.reduce((n, l) => n + l.marcos.length, 0);
 const primeiro = linhas[0].periodo;

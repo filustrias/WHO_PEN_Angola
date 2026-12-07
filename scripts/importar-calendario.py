@@ -39,7 +39,8 @@ def codigo(rotulo: str) -> str:
 # Estados que podem ser escritos entre parênteses no fim de uma actividade
 ESTADOS = {'realizado': 'realizado', 'realizada': 'realizado',
            'em andamento': 'em-andamento', 'em curso': 'em-andamento',
-           'atrasado': 'atrasado', 'atrasada': 'atrasado'}
+           'atrasado': 'atrasado', 'atrasada': 'atrasado',
+           'não realizado': 'nao-realizado', 'não realizada': 'nao-realizado'}
 
 
 def actividades(celula):
