@@ -133,10 +133,15 @@
 .cal-coluna li::before {
   content: ""; position: absolute; left: 0; top: .55em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--pacote);
 }
-.cal-coluna li.realizado::before { background: var(--savana); }
+.cal-coluna li.estado-realizado::before { background: var(--savana); }
+.cal-coluna li.estado-em-andamento::before { background: var(--ocre-vivo); }
+.cal-coluna li.estado-atrasado::before { background: var(--terracota); }
 .cal-vazio { margin: 0; font-size: .9rem; color: var(--tinta-suave); font-style: italic; }
 .etiqueta { display: inline-block; margin-left: .35rem; padding: 0 .45rem; border-radius: 999px; font-size: .72rem; font-weight: 700; vertical-align: .1em; white-space: nowrap; }
 .etiqueta-realizado { background: var(--savana-claro); color: var(--savana); }
+.etiqueta-em-andamento { background: var(--ocre-claro); color: var(--ocre); }
+.etiqueta-atrasado { background: var(--terracota-claro); color: var(--terracota-tinta); }
+.etiqueta[hidden] { display: none; }
 .etiqueta-conjunta { background: var(--petroleo-claro); color: var(--petroleo); }
 
 .cal-marcos {

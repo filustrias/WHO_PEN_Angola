@@ -1,25 +1,26 @@
-periodo,pacote,texto,realizado,conjunta
-2026-10,pen,"Revisão do material prévio (manuais de 2025, TDR, plano da DNSP)",,
-2026-10,pen,Preparação do projecto,,
-2026-10,pen,Diálogo com a DNSP e os gabinetes provinciais,,
-2026-10,plus,Revisão do material prévio,,
-2026-10,plus,Preparação do plano de trabalho PEN-Plus,,
-2026-10,plus,Diálogo com a DNSP e os gabinetes provinciais,,
-2026-11-1,pen,Designação dos pontos focais provinciais,sim,
-2026-11-1,pen,1.ª reunião de coordenação com Luanda e Icolo e Bengo,sim,sim
-2026-11-1,plus,Designação dos pontos focais provinciais,sim,
-2026-11-1,plus,1.ª reunião de coordenação,sim,sim
+periodo,pacote,texto,estado,conjunta
+2026-10,pen,"Revisão do material prévio (manuais de 2025, TDR, plano da DNSP)",realizado,
+2026-10,pen,Preparação do projecto,realizado,
+2026-10,pen,Diálogo com a DNSP e os gabinetes provinciais,realizado,
+2026-10,plus,Revisão do material prévio,realizado,
+2026-10,plus,Preparação do plano de trabalho PEN-Plus,realizado,
+2026-10,plus,Diálogo com a DNSP e os gabinetes provinciais,realizado,
+2026-11-1,pen,Designação dos pontos focais provinciais,realizado,
+2026-11-1,pen,1.ª reunião de coordenação com Luanda e Icolo e Bengo,realizado,sim
+2026-11-1,plus,Designação dos pontos focais provinciais,realizado,
+2026-11-1,plus,1.ª reunião de coordenação,realizado,sim
 2026-11-1,marco,Pontos focais designados,,
 2026-11-1,marco,1.ª reunião de coordenação,,
 2026-11-2,pen,"Workshop de arranque com os gabinetes provinciais, as direcções das unidades e as lideranças locais",,
-2026-11-2,pen,Início das visitas de advocacia e análise de situação aos 4 centros de saúde,,
-2026-11-2,pen,Definição dos grupos técnicos para PCDTs,,
-2026-11-2,pen,Início da definição dos três níveis de participação dos profissionais: (1) cuidado aos utentes; (2) gestão das unidades sanitárias; (3) gestão provincial e planeamento,,sim
-2026-11-2,plus,Início da avaliação de prontidão dos 2 hospitais (visitas e inventário),,
-2026-11-2,plus,Definição dos grupos técnicos para PCDTs,,
-2026-11-2,plus,Início da definição dos três níveis de participação dos profissionais,,sim
+2026-11-2,pen,Primeiras visitas de advocacia e análise de situação aos 4 centros de saúde,realizado,
+2026-11-2,pen,Definição dos grupos técnicos para PCDTs,em-andamento,sim
+2026-11-2,pen,Definição dos três níveis de participação dos profissionais,realizado,sim
+2026-11-2,plus,Início da avaliação de prontidão dos 2 hospitais (visitas),realizado,
+2026-11-2,plus,Início da avaliação de prontidão dos 2 hospitais (inventário),em-andamento,
+2026-11-2,plus,Definição dos grupos técnicos para PCDTs,em-andamento,sim
+2026-11-2,plus,Definição dos três níveis de participação dos profissionais,realizado,sim
 2026-12-1,pen,Fim das visitas aos 4 centros de saúde,,
-2026-12-1,pen,"Três níveis de participação definidos, com os nomes dos profissionais",,sim
+2026-12-1,pen,Definição dos nomes dos participantes nos três níveis em cada núcleo,em-andamento,sim
 2026-12-1,pen,"Início da elaboração dos PCDT de HTA e DM2, incluindo: papel de cada profissional da equipa multiprofissional; referência e contra-referência; definição das lacunas de cuidado; definição dos indicadores de cuidado",,
 2026-12-1,pen,Início do desenvolvimento da solução tecnológica de gestão de dados,,
 2026-12-1,pen,Compra de insumos e equipamentos para os 4 centros de saúde,,

@@ -29,6 +29,7 @@ const grupos = [...new Set(blocos.filter((b) => b.grupo).map((b) => b.grupo))].m
 });
 const linhaMarcos = LINHA_INICIAL + faixas.length;
 
+const ROTULO_ESTADO = { realizado: 'Realizado', 'em-andamento': 'Em andamento', atrasado: 'Atrasado' } as const;
 const etapaDe = (meia: number) => blocos.find((e) => e.faixa === 'etapa' && meia >= e.inicio.meiaInicio && meia <= e.fim.meiaFim);
 const totalMarcos = linhas.reduce((n, l) => n + l.marcos.length, 0);
 const primeiro = linhas[0].periodo;
@@ -168,9 +169,9 @@ const posicaoMarco = (l: (typeof linhas)[number]) =>
                 {(lista as typeof l.pen).length ? (
                   <ul>
                     {(lista as typeof l.pen).map((a) => (
-                      <li class:list={{ realizado: a.realizado }}>
+                      <li class:list={[a.estado && `estado-${a.estado}`]} data-estado={a.estado}>
                         {a.texto}
-                        {a.realizado && <span class="etiqueta etiqueta-realizado">Realizado</span>}
+                        {a.estado && <span class={`etiqueta etiqueta-estado etiqueta-${a.estado}`}>{ROTULO_ESTADO[a.estado]}</span>}
                         {a.conjunta && <span class="etiqueta etiqueta-conjunta">Conjunta</span>}
                       </li>
                     ))}
@@ -275,6 +276,29 @@ const posicaoMarco = (l: (typeof linhas)[number]) =>
   document.addEventListener('click', (e) => { if (fixo && !caixaMarco?.contains(e.target as Node)) esconder(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') esconder(); });
   document.querySelector('.linha-tempo')?.addEventListener('scroll', () => { if (!caixaMarco?.hidden) esconder(); });
+
+  // Estados das actividades: só até à quinzena de trabalho (a actual).
+  // Nas quinzenas futuras as caixinhas não aparecem; nas que já terminaram,
+  // uma actividade sem estado aparece como "Atrasado".
+  document.querySelectorAll<HTMLElement>('.cal-periodo').forEach((p) => {
+    const ini = new Date(p.dataset.inicio + 'T00:00:00').getTime();
+    const fim = new Date(p.dataset.fim + 'T00:00:00').getTime();
+    if (agora < ini) {
+      p.querySelectorAll<HTMLElement>('.etiqueta-estado').forEach((e) => { e.hidden = true; });
+      p.querySelectorAll('li[data-estado]').forEach((li) => li.removeAttribute('class'));
+      return;
+    }
+    if (agora >= fim) {
+      p.querySelectorAll<HTMLLIElement>('.cal-coluna li[data-estado=""]').forEach((li) => {
+        const e = document.createElement('span');
+        e.className = 'etiqueta etiqueta-estado etiqueta-atrasado';
+        e.textContent = 'Atrasado';
+        const conjunta = li.querySelector('.etiqueta-conjunta');
+        if (conjunta) li.insertBefore(e, conjunta); else li.append(e);
+        li.classList.add('estado-atrasado');
+      });
+    }
+  });
 
   const caixa = document.querySelector<HTMLElement>('.calendario');
   document.querySelectorAll<HTMLButtonElement>('.cal-filtros button').forEach((b, _, todos) => {

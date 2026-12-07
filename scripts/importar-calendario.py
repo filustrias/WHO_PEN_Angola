@@ -4,8 +4,8 @@ Uso (na pasta site/):  python scripts/importar-calendario.py
 Lê o ficheiro "Calendário conjunto WHO PEN e PEN-Plus Angola*.xlsx" da pasta acima (PEN Angola).
 
 Cada célula da planilha tem várias linhas começadas por "•"; cada linha vira uma actividade.
-"(realizado)" passa a estado "realizado"; "(conjunta)", "(conjunto)" ou ", conjunta" no fim
-passa a marca "conjunta". Os marcos, separados por ";", ficam com pacote "marco".
+"(realizado)", "(em andamento)" e "(atrasado)" no fim da linha passam a estado;
+"(conjunta)", "(conjunto)" ou ", conjunta" passam a marca "conjunta". A ordem não importa. Os marcos, separados por ";", ficam com pacote "marco".
 """
 import csv
 import glob
@@ -36,16 +36,33 @@ def codigo(rotulo: str) -> str:
     return f'{base}-{m.group(3)}' if m.group(3) else base
 
 
+# Estados que podem ser escritos entre parênteses no fim de uma actividade
+ESTADOS = {'realizado': 'realizado', 'realizada': 'realizado',
+           'em andamento': 'em-andamento', 'em curso': 'em-andamento',
+           'atrasado': 'atrasado', 'atrasada': 'atrasado'}
+
+
 def actividades(celula):
     for linha in str(celula or '').splitlines():
         texto = re.sub(r'^\s*[•\-]\s*', '', linha).strip()
         if not texto:
             continue
-        realizado = bool(re.search(r'\(realizad[oa]\)', texto, re.I))
-        texto = re.sub(r'\s*\(realizad[oa]\)', '', texto, flags=re.I).strip()
-        conjunta = bool(re.search(r'(\((conjunt[oa])\)|,\s*conjunt[oa])\s*$', texto, re.I))
-        texto = re.sub(r'(\s*\((conjunt[oa])\)|,\s*conjunt[oa])\s*$', '', texto, flags=re.I).strip()
-        yield texto, realizado, conjunta
+        # Etiquetas no fim da linha, em qualquer ordem: estado e "conjunta"
+        estado = ''
+        conjunta = False
+        while True:
+            m = re.search(r'(?:\s*\(([^()]+)\)|,\s*(conjunt[oa]))\s*$', texto, re.I)
+            if not m:
+                break
+            etiqueta = (m.group(1) or m.group(2)).strip().lower()
+            if etiqueta in ESTADOS:
+                estado = ESTADOS[etiqueta]
+            elif etiqueta in ('conjunta', 'conjunto'):
+                conjunta = True
+            else:
+                break  # parênteses que fazem parte do texto, por exemplo "(visitas)"
+            texto = texto[:m.start()].strip()
+        yield texto, estado, conjunta
 
 
 linhas = []
@@ -58,8 +75,8 @@ for periodo, pen, plus, marcos in folha.iter_rows(min_row=1, max_col=4, values_o
         continue
     cod = codigo(str(periodo))
     for pacote, celula in (('pen', pen), ('plus', plus)):
-        for texto, realizado, conjunta in actividades(celula):
-            linhas.append([cod, pacote, texto, 'sim' if realizado else '', 'sim' if conjunta else ''])
+        for texto, estado, conjunta in actividades(celula):
+            linhas.append([cod, pacote, texto, estado, 'sim' if conjunta else ''])
     for marco in str(marcos or '').split(';'):
         marco = marco.strip()
         if marco:
@@ -68,6 +85,6 @@ for periodo, pen, plus, marcos in folha.iter_rows(min_row=1, max_col=4, values_o
 destino = Path(__file__).resolve().parents[1] / 'dados' / 'calendario.csv'
 with open(destino, 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f)
-    w.writerow(['periodo', 'pacote', 'texto', 'realizado', 'conjunta'])
+    w.writerow(['periodo', 'pacote', 'texto', 'estado', 'conjunta'])
     w.writerows(linhas)
 print(f'{len(linhas)} linhas -> {destino}')

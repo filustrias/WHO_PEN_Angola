@@ -50,7 +50,8 @@ Para trazer de novo um capítulo do livro: `npm run importar reaim.qmd` (atenç�
 A fonte é a planilha `Calendário conjunto WHO PEN e PEN-Plus Angola (…).xlsx`, na pasta acima.
 Depois de a alterar, correr `python scripts/importar-calendario.py` para gerar `dados/calendario.csv`.
 
-- Cada linha "•" de uma célula vira uma actividade; "(realizado)" e "(conjunta)" passam a etiquetas.
+- Cada linha "•" de uma célula vira uma actividade. No fim da linha, "(realizado)", "(em andamento)" ou "(atrasado)" dão o estado e "(conjunta)" a etiqueta de conjunta, em qualquer ordem.
+- As caixinhas de estado só aparecem até à quinzena actual. Numa quinzena que já terminou, uma actividade sem estado aparece como "Atrasado".
 - Os marcos, separados por ";", aparecem em destaque e na linha do tempo.
 - Períodos: `2026-10` (mês) ou `2026-11-1` / `2026-11-2` (1.ª e 2.ª quinzena).
 - As faixas da linha do tempo (etapas e pesquisa de implementação) estão em `dados/etapas.csv`.

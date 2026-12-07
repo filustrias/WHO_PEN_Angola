@@ -71,7 +71,8 @@ export function rotuloPeriodo(p: Periodo, curto = false): string {
   return p.quinzena ? `${mes} · ${p.quinzena}.ª ${curto ? 'q' : 'quinzena'}` : mes;
 }
 
-export interface Actividade { texto: string; realizado: boolean; conjunta: boolean }
+export type EstadoActividade = '' | 'realizado' | 'em-andamento' | 'atrasado';
+export interface Actividade { texto: string; estado: EstadoActividade; conjunta: boolean }
 export interface LinhaCalendario { periodo: Periodo; pen: Actividade[]; plus: Actividade[]; marcos: string[] }
 
 /** dados/calendario.csv agrupado por período, pela ordem do ficheiro. */
@@ -80,7 +81,8 @@ export function calendario(): LinhaCalendario[] {
   for (const l of lerCsv('calendario.csv')) {
     let linha = linhas.find((x) => x.periodo.codigo === l.periodo);
     if (!linha) { linha = { periodo: periodo(l.periodo), pen: [], plus: [], marcos: [] }; linhas.push(linha); }
-    const a = { texto: l.texto, realizado: l.realizado === 'sim', conjunta: l.conjunta === 'sim' };
+    const estado = (['realizado', 'em-andamento', 'atrasado'].includes(l.estado) ? l.estado : '') as EstadoActividade;
+    const a = { texto: l.texto, estado, conjunta: l.conjunta === 'sim' };
     if (l.pacote === 'pen') linha.pen.push(a);
     else if (l.pacote === 'plus') linha.plus.push(a);
     else if (l.pacote === 'marco') linha.marcos.push(l.texto);
