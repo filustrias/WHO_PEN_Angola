@@ -4,34 +4,32 @@ import IconesEstrutura from '../../components/IconesEstrutura.astro';
 import Subabas from '../../components/Subabas.astro';
 import '../../styles/estrutura.css';
 
-// Um item por ator, pela ordem em que aparecem na página.
-// papel: um parágrafo por elemento. compromissos e tarefas: um item da lista por elemento
-// (deixar a lista vazia enquanto o texto não estiver escrito).
-interface Ator { id: string; nome: string; icone: string; cor: string; papel: string[]; compromissos: string[]; tarefas: string[] }
-const ATORES: Ator[] = [
-  { id: 'ponto-de-cuidado', nome: 'Ponto de cuidado', icone: 'ic-centro', cor: 'savana',
-    papel: ['Profissionais responsáveis directamente pelo cuidado dos pacientes, como médicos, enfermeiros e técnicos, ou de apoio ao cuidado, como técnicos de laboratório e de estatística, farmacêuticos e directores das unidades sanitárias.'],
-    compromissos: [], tarefas: [] },
-  { id: 'pontos-focais', nome: 'Pontos focais', icone: 'ic-focal', cor: 'ocre',
-    papel: ['Representantes dos municípios responsáveis pelo acompanhamento da implementação da inovação nos três municípios.'],
-    compromissos: [], tarefas: [] },
-  { id: 'nucleo-academico', nome: 'Núcleo académico', icone: 'ic-nucleo', cor: 'petroleo',
-    papel: ['Responsável pelo desenvolvimento das guias clínicas e protocolos terapêuticos, guias de referência e actividades formativas com os pontos de cuidado.'],
-    compromissos: [], tarefas: [] },
-  { id: 'hospitais-terciarios', nome: 'Hospitais terciários', icone: 'ic-hospital', cor: 'terracota',
-    papel: ['Hospitais de nível terciário responsáveis pelo atendimento de agravos e situações que exigem serviços e acções específicas para o tratamento destes pacientes.'],
-    compromissos: [], tarefas: [] },
-  { id: 'academia', nome: 'Academia e núcleos de pesquisa', icone: 'ic-universidade', cor: 'petroleo',
-    papel: ['Universidades e núcleos de pesquisa das unidades sanitárias participam tanto na frente de investigação quanto no apoio às actividades formativas para os pontos de cuidado e com o núcleo de implementação.'],
-    compromissos: [], tarefas: [] },
+// Um item por ator, pela ordem em que aparecem na página. texto: um parágrafo por elemento.
+const ATORES: { nome: string; icone: string; cor: string; texto: string[] }[] = [
+  { nome: 'Ponto de cuidado', icone: 'ic-centro', cor: 'savana', texto: [
+    'Profissionais responsáveis directamente pelo cuidado dos pacientes, como médicos, enfermeiros e técnicos, ou de apoio ao cuidado, como técnicos de laboratório e de estatística, farmacêuticos e directores das unidades sanitárias.',
+    'São os profissionais que hoje já cuidam de pessoas com condições crónicas não transmissíveis nas unidades sanitárias. A inovação trará meios e guias para optimizar o cuidado destas pessoas, bem como um modelo de cuidado integrado entre os níveis de atenção.',
+  ] },
+  { nome: 'Pontos focais', icone: 'ic-focal', cor: 'ocre', texto: [
+    'Representantes dos municípios responsáveis pelo acompanhamento da implementação da inovação nos três municípios. Acompanharão a implementação da inovação directamente nas unidades sanitárias e terão encontros regulares, semanais, com os gestores do projecto.',
+  ] },
+  { nome: 'Núcleo académico', icone: 'ic-nucleo', cor: 'petroleo', texto: [
+    'Médicos de família, cardiologistas, endocrinologistas e enfermeiros responsáveis pelo desenvolvimento das guias clínicas e protocolos terapêuticos, guias de referência e actividades formativas com os pontos de cuidado.',
+  ] },
+  { nome: 'Hospitais terciários', icone: 'ic-hospital', cor: 'terracota', texto: [
+    'Hospitais de nível terciário responsáveis pelo atendimento de agravos e situações que exigem serviços e acções específicas para o tratamento destes pacientes.',
+  ] },
+  { nome: 'Academia e núcleos de pesquisa', icone: 'ic-universidade', cor: 'petroleo', texto: [
+    'Universidades e núcleos de pesquisa das unidades sanitárias participam tanto na frente de investigação quanto no apoio às actividades formativas para os pontos de cuidado e com o núcleo de implementação.',
+  ] },
 ];
 ---
-<Base titulo="Atores" descricao="O papel, os compromissos e as tarefas de cada ator no PEN Angola: pontos de cuidado, pontos focais, núcleo académico, hospitais terciários, academia e núcleos de pesquisa." secao="estrutura" rota="estrutura/atores/">
+<Base titulo="Atores" descricao="O papel de cada ator no PEN Angola: pontos de cuidado, pontos focais, núcleo académico, hospitais terciários, academia e núcleos de pesquisa." secao="estrutura" rota="estrutura/atores/">
   <header class="cabecalho cor-petroleo">
     <div class="cabecalho-dentro">
       <p class="sobretitulo">Estrutura</p>
       <h1>Atores</h1>
-      <p class="subtitulo">Quem participa no projecto, qual é o papel de cada um, os seus compromissos e as suas tarefas.</p>
+      <p class="subtitulo">Quem participa no projecto e qual é o papel de cada um.</p>
       <Subabas secao="estrutura" rota="estrutura/atores/" />
     </div>
   </header>
@@ -39,48 +37,16 @@ const ATORES: Ator[] = [
   <div class="pagina">
     <IconesEstrutura />
 
-    <section class="est-bloco" aria-labelledby="t-mapa">
-      <h2 id="t-mapa">Os atores do projecto</h2>
-      <p class="est-intro">Escolha um ator para ler o seu papel, os seus compromissos e as suas tarefas.</p>
-      <ul class="atores-mapa">
-        {ATORES.map((a) => (
-          <li class={`ator-ficha cor-${a.cor}`}>
-            <a href={`#${a.id}`}>
-              <svg class="nivel-icone"><use href={`#${a.icone}`} /></svg>
-              <span>{a.nome}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="est-bloco" aria-labelledby="t-papeis">
-      <h2 id="t-papeis">Cada ator</h2>
-      <div class="atores-lista">
-        {ATORES.map((a) => (
-          <article class={`ator cor-${a.cor}`} id={a.id}>
-            <div class="nivel-topo">
-              <svg class="nivel-icone"><use href={`#${a.icone}`} /></svg>
-              <h3>{a.nome}</h3>
-            </div>
-            {a.papel.map((p) => <p>{p}</p>)}
-            <div class="ator-partes">
-              <div>
-                <h4>Compromissos</h4>
-                {a.compromissos.length > 0
-                  ? <ul>{a.compromissos.map((c) => <li>{c}</li>)}</ul>
-                  : <p class="ator-pendente">Texto em preparação.</p>}
-              </div>
-              <div>
-                <h4>Tarefas</h4>
-                {a.tarefas.length > 0
-                  ? <ul>{a.tarefas.map((t) => <li>{t}</li>)}</ul>
-                  : <p class="ator-pendente">Texto em preparação.</p>}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+    <div class="atores-lista">
+      {ATORES.map((a) => (
+        <article class={`ator cor-${a.cor}`}>
+          <div class="nivel-topo">
+            <svg class="nivel-icone"><use href={`#${a.icone}`} /></svg>
+            <h2>{a.nome}</h2>
+          </div>
+          {a.texto.map((p) => <p>{p}</p>)}
+        </article>
+      ))}
+    </div>
   </div>
 </Base>
