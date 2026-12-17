@@ -23,9 +23,7 @@ export const SECCOES: Seccao[] = [
   { id: 'calendario', rotulo: 'Calendário', cor: 'ocre',
     descricao: 'O calendário conjunto WHO PEN e PEN-Plus, de Outubro de 2026 a Outubro de 2027.' },
   { id: 'ciencia', rotulo: 'Ciência da implementação', cor: 'petroleo',
-    descricao: 'Inovação, investigação de implementação e os enquadramentos.' },
-  { id: 'implementacao', rotulo: 'RE-AIM e CFIR', cor: 'savana',
-    descricao: 'Os dois enquadramentos aplicados ao PEN, com simuladores e exercícios.' },
+    descricao: 'Inovação, investigação de implementação e os enquadramentos RE-AIM e CFIR aplicados ao PEN.' },
   { id: 'evidencia', rotulo: 'Evidência', cor: 'petroleo',
     descricao: 'Literatura sobre o PEN e mapa de guias e materiais.' },
   { id: 'lacunas', rotulo: 'Protocolos e seguimento', cor: 'terracota',
@@ -42,9 +40,10 @@ export interface ItemPagina {
 }
 
 /** Páginas que não vêm do Markdown (são ficheiros .astro próprios). */
-const PAGINAS_PROPRIAS: ItemPagina[] = [
-  { titulo: 'Estrutura do projecto', rota: 'estrutura/', secao: 'estrutura', resumo: 'Níveis de atenção, fluxo de pacientes, PCDT e participação dos atores.' },
-  { titulo: 'Calendário', rota: 'calendario/', secao: 'calendario', resumo: 'O calendário conjunto WHO PEN e PEN-Plus, quinzena a quinzena.' },
+const PAGINAS_PROPRIAS: (ItemPagina & { ordem: number })[] = [
+  { titulo: 'Estrutura do projecto', rota: 'estrutura/', secao: 'estrutura', ordem: 1, resumo: 'Níveis de atenção, fluxo de pacientes, PCDT e participação dos atores.' },
+  { titulo: 'Atores', rota: 'estrutura/atores/', secao: 'estrutura', ordem: 2, resumo: 'O papel de cada ator: pólos de implementação, pontos de cuidado, pontos focais, núcleo académico, províncias e municípios, hospitais terciários e academia.' },
+  { titulo: 'Calendário', rota: 'calendario/', secao: 'calendario', ordem: 1, resumo: 'O calendário conjunto WHO PEN e PEN-Plus, quinzena a quinzena.' },
 ];
 
 /** Todas as páginas pela ordem de leitura: secção, depois campo "ordem". */
@@ -52,7 +51,7 @@ export async function paginasOrdenadas(): Promise<ItemPagina[]> {
   const md = (await getCollection('paginas')).filter((p) => !p.data.oculto);
   const todas: (ItemPagina & { ordem: number })[] = [
     ...md.map((p) => ({ titulo: p.data.titulo, rota: p.data.rota, secao: p.data.secao, resumo: p.data.resumo, ordem: p.data.ordem })),
-    ...PAGINAS_PROPRIAS.map((p) => ({ ...p, ordem: 0 })),
+    ...PAGINAS_PROPRIAS,
   ];
   const posicao = (s: string) => SECCOES.findIndex((x) => x.id === s);
   return todas.sort((a, b) => posicao(a.secao) - posicao(b.secao) || a.ordem - b.ordem);

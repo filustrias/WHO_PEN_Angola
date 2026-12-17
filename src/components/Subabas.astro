@@ -1,0 +1,16 @@
+---
+// Navegação entre as páginas de uma secção (as "subabas"), para as páginas .astro próprias.
+import { SECCOES, caminho, paginasOrdenadas } from '../navegacao';
+
+interface Props { secao: string; rota: string }
+const { secao, rota } = Astro.props;
+const seccao = SECCOES.find((s) => s.id === secao);
+const irmas = (await paginasOrdenadas()).filter((p) => p.secao === secao);
+---
+{irmas.length > 1 && (
+  <nav class="irmas" aria-label={`Páginas da secção ${seccao?.rotulo ?? ''}`}>
+    {irmas.map((p) => (
+      <a href={caminho(p.rota)} aria-current={p.rota === rota ? 'page' : undefined}>{p.titulo}</a>
+    ))}
+  </nav>
+)}

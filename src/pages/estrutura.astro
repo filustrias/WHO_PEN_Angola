@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import IconesEstrutura from '../components/IconesEstrutura.astro';
+import Subabas from '../components/Subabas.astro';
 import '../styles/estrutura.css';
 ---
 <Base titulo="Estrutura do projecto" descricao="Níveis de atenção, fluxo de pacientes, PCDT, comunicação entre níveis e participação dos atores no PEN Angola." secao="estrutura" rota="estrutura/">
@@ -8,35 +10,12 @@ import '../styles/estrutura.css';
       <p class="sobretitulo">Estrutura</p>
       <h1>Estrutura do projecto</h1>
       <p class="subtitulo">Os níveis de atenção, o fluxo de pacientes entre eles, os protocolos e a comunicação que os ligam, e os níveis de participação dos atores.</p>
+      <Subabas secao="estrutura" rota="estrutura/" />
     </div>
   </header>
 
   <div class="pagina">
-    <!-- Ícones reutilizados -->
-    <svg width="0" height="0" class="so-definicoes" aria-hidden="true">
-      <defs>
-        <symbol id="ic-hospital" viewBox="0 0 48 48">
-          <path d="M6 42V16l18-9 18 9v26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
-          <path d="M3 42h42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-          <path d="M21 17h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="currentColor" />
-          <path d="M20 42v-6h8v6" fill="none" stroke="currentColor" stroke-width="2.5" />
-        </symbol>
-        <symbol id="ic-centro" viewBox="0 0 48 48">
-          <path d="M8 42V22L24 10l16 12v20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
-          <path d="M4 42h40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-          <path d="M22 21h4v4h4v4h-4v4h-4v-4h-4v-4h4z" fill="currentColor" />
-        </symbol>
-        <symbol id="ic-pessoa" viewBox="0 0 24 24">
-          <circle cx="12" cy="7" r="4" fill="currentColor" />
-          <path d="M4 22c0-5 3.6-8 8-8s8 3 8 8z" fill="currentColor" />
-        </symbol>
-        <symbol id="ic-universidade" viewBox="0 0 48 48">
-          <path d="M4 16L24 6l20 10z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
-          <path d="M9 20v16M17 20v16M31 20v16M39 20v16" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-          <path d="M5 41h38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-        </symbol>
-      </defs>
-    </svg>
+    <IconesEstrutura />
 
     <section class="est-bloco" aria-labelledby="t-rede">
       <h2 id="t-rede">Rede de cuidados</h2>

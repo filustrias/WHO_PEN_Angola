@@ -2,8 +2,8 @@
 titulo: "CFIR: o que ajuda ou atrapalha"
 subtitulo: "Um vocabulário comum para encontrar barreiras e facilitadores antes, durante e depois da implementação"
 resumo: "Os cinco domínios e os constructos do CFIR, com mapa, pessoas e casos para explorar."
-secao: "implementacao"
-ordem: 2
+secao: "ciencia"
+ordem: 5
 rota: "implementacao/cfir/"
 id: "sec-cfir"
 origem: "cfir.qmd"

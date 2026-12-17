@@ -2,8 +2,8 @@
 titulo: "A inovação PEN: desenhar com o CFIR, implementar com o RE-AIM"
 subtitulo: "Elementos a ter em conta na implementação do WHO PEN em Angola"
 resumo: "Desenhar a inovação PEN com o CFIR e planear a implementação com o RE-AIM."
-secao: "implementacao"
-ordem: 3
+secao: "ciencia"
+ordem: 6
 rota: "implementacao/desenho/"
 id: "sec-desenho"
 origem: "cfir-reaim-desenho-pen.qmd"

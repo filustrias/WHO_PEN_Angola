@@ -2,8 +2,8 @@
 titulo: "RE-AIM: o que aconteceu de facto"
 subtitulo: "Saber se uma intervenção eficaz chega às pessoas, funciona, é adoptada, é bem feita e dura"
 resumo: "Alcance, efectividade, adopção, implementação e manutenção, com simulador e exercícios."
-secao: "implementacao"
-ordem: 1
+secao: "ciencia"
+ordem: 4
 rota: "implementacao/reaim/"
 id: "sec-reaim"
 origem: "reaim.qmd"
