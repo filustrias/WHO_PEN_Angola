@@ -41,8 +41,8 @@ export interface ItemPagina {
 
 /** Páginas que não vêm do Markdown (são ficheiros .astro próprios). */
 const PAGINAS_PROPRIAS: (ItemPagina & { ordem: number })[] = [
-  { titulo: 'Estrutura do projecto', rota: 'estrutura/', secao: 'estrutura', ordem: 1, resumo: 'Níveis de atenção, fluxo de pacientes, PCDT e participação dos atores.' },
-  { titulo: 'Atores', rota: 'estrutura/atores/', secao: 'estrutura', ordem: 2, resumo: 'O papel de cada ator: pólos de implementação, pontos de cuidado, pontos focais, núcleo académico, províncias e municípios, hospitais terciários e academia.' },
+  { titulo: 'Estrutura do projecto', rota: 'estrutura/', secao: 'estrutura', ordem: 1, resumo: 'Níveis de atenção, fluxo de pacientes, pólos de implementação, PCDT e participação dos atores.' },
+  { titulo: 'Atores', rota: 'estrutura/atores/', secao: 'estrutura', ordem: 2, resumo: 'O papel, os compromissos e as tarefas de cada ator: pontos de cuidado, pontos focais, núcleo académico, hospitais terciários, academia e núcleos de pesquisa.' },
   { titulo: 'Calendário', rota: 'calendario/', secao: 'calendario', ordem: 1, resumo: 'O calendário conjunto WHO PEN e PEN-Plus, quinzena a quinzena.' },
 ];
 

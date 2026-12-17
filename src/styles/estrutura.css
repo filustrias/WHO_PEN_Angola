@@ -123,6 +123,26 @@
 .part-funcoes { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: .55rem 0 0; padding: 0; }
 .part-funcoes li { padding: .2rem .65rem; border-radius: 999px; background: var(--superficie); border: 1px solid var(--cor); font-size: .88rem; font-weight: 600; }
 
+/* Nível 4: dois grupos lado a lado */
+.part-grupos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-top: .6rem; }
+.part-grupos > div { padding: .7rem .85rem; border-radius: 10px; background: var(--superficie); border: 1px solid var(--cor); }
+.part-grupos h4 { margin: 0 0 .25rem; font-size: 1rem; color: var(--cor); }
+
+/* ---------- Pólos de implementação ---------- */
+.polos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.polo, .polo-terciarios {
+  padding: 1.1rem 1.2rem; border-radius: var(--raio); background: var(--superficie);
+  border: 1px solid var(--linha); border-top: 6px solid var(--cor); box-shadow: var(--sombra);
+}
+.polo h3, .polo-terciarios h3 { margin: 0; font-size: 1.2rem; }
+.polo-unidades { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .45rem; }
+.polo-unidades li { display: flex; align-items: center; gap: .5rem; padding: .4rem .6rem; border-radius: 10px; background: var(--cor-fundo); font-weight: 600; font-size: .95rem; }
+.polo-unidades svg { flex-shrink: 0; width: 1.3rem; height: 1.3rem; color: var(--cor); }
+.polo-hospital { border: 1.5px solid var(--cor); }
+.polo-terciarios { margin-top: 1rem; }
+.polo-terciarios .nivel-topo { align-items: center; }
+.polo-terciarios p { margin: .7rem 0 0; }
+
 /* ---------- Atores (src/pages/estrutura/atores.astro) ---------- */
 .atores-mapa {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: .8rem;
@@ -147,7 +167,13 @@
 .ator h3 { font-size: 1.3rem; }
 .ator p { margin: .8rem 0 0; }
 .ator-pendente { color: var(--tinta-suave); font-style: italic; }
+.ator-partes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1rem; }
+.ator-partes > div { padding: .75rem .9rem; border-radius: 10px; background: var(--cor-fundo); }
+.ator-partes h4 { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--cor); }
+.ator-partes p { margin: .4rem 0 0; }
+.ator-partes ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.ator-partes li { margin: .2rem 0; }
 
 @media (max-width: 860px) {
-  .participacao, .ligam { grid-template-columns: 1fr; }
+  .participacao, .ligam, .polos, .part-grupos, .ator-partes { grid-template-columns: 1fr; }
 }

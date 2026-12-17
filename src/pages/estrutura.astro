@@ -3,13 +3,26 @@ import Base from '../layouts/Base.astro';
 import IconesEstrutura from '../components/IconesEstrutura.astro';
 import Subabas from '../components/Subabas.astro';
 import '../styles/estrutura.css';
+
+// Pólos de implementação: um hospital municipal e duas unidades sanitárias em cada um.
+const POLOS = [
+  { nome: 'Núcleo Talatona', cor: 'terracota', hospital: 'Hospital Municipal de Talatona',
+    unidades: ['Centro de Referência do Honga', 'Centro de Referência de Benfica'] },
+  { nome: 'Núcleo Cazenga', cor: 'ocre', hospital: 'Hospital Municipal do Cazenga',
+    unidades: ['Centro de Saúde Vila da Mata', 'Centro de Saúde Progresso'] },
+  { nome: 'Núcleo Catete', cor: 'savana', hospital: 'Hospital Municipal do Catete',
+    unidades: ['Centro de Saúde Cassoneca', 'Centro de Saúde Caxicane'] },
+];
+
+// Hospitais terciários de referência dos pólos (lista por preencher).
+const HOSPITAIS_TERCIARIOS: string[] = [];
 ---
-<Base titulo="Estrutura do projecto" descricao="Níveis de atenção, fluxo de pacientes, PCDT, comunicação entre níveis e participação dos atores no PEN Angola." secao="estrutura" rota="estrutura/">
+<Base titulo="Estrutura do projecto" descricao="Níveis de atenção, fluxo de pacientes, pólos de implementação, PCDT, comunicação entre níveis e participação dos atores no PEN Angola." secao="estrutura" rota="estrutura/">
   <header class="cabecalho cor-petroleo">
     <div class="cabecalho-dentro">
       <p class="sobretitulo">Estrutura</p>
       <h1>Estrutura do projecto</h1>
-      <p class="subtitulo">Os níveis de atenção, o fluxo de pacientes entre eles, os protocolos e a comunicação que os ligam, e os níveis de participação dos atores.</p>
+      <p class="subtitulo">Os níveis de atenção, o fluxo de pacientes entre eles, os pólos de implementação, os protocolos e a comunicação que os ligam, e os níveis de participação dos atores.</p>
       <Subabas secao="estrutura" rota="estrutura/" />
     </div>
   </header>
@@ -98,6 +111,35 @@ import '../styles/estrutura.css';
       </div>
     </section>
 
+    <section class="est-bloco" aria-labelledby="t-polos">
+      <h2 id="t-polos">Pólos de implementação</h2>
+      <p class="est-intro">O piloto decorre em três pólos, em três municípios. Cada pólo tem um hospital municipal e duas unidades sanitárias.</p>
+      <div class="polos">
+        {POLOS.map((p) => (
+          <article class={`polo cor-${p.cor}`}>
+            <div class="nivel-topo">
+              <svg class="nivel-icone"><use href="#ic-polo" /></svg>
+              <h3>{p.nome}</h3>
+            </div>
+            <ul class="polo-unidades">
+              <li class="polo-hospital"><svg><use href="#ic-hospital" /></svg>{p.hospital}</li>
+              {p.unidades.map((u) => <li><svg><use href="#ic-centro" /></svg>{u}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <article class="polo-terciarios cor-terracota">
+        <div class="nivel-topo">
+          <svg class="nivel-icone"><use href="#ic-hospital" /></svg>
+          <h3>Hospitais terciários</h3>
+        </div>
+        {HOSPITAIS_TERCIARIOS.length > 0
+          ? <ul class="polo-unidades">{HOSPITAIS_TERCIARIOS.map((h) => <li><svg><use href="#ic-hospital" /></svg>{h}</li>)}</ul>
+          : <p class="ator-pendente">Lista em preparação.</p>}
+      </article>
+    </section>
+
     <section class="est-bloco" aria-labelledby="t-ligacoes">
       <h2 id="t-ligacoes">O que liga os níveis</h2>
       <div class="ligam">
@@ -125,35 +167,45 @@ import '../styles/estrutura.css';
 
     <section class="est-bloco" aria-labelledby="t-participacao">
       <h2 id="t-participacao">Participação dos atores</h2>
-      <p class="est-intro">Em paralelo à rede de cuidados, os atores participam no projecto em três níveis.</p>
+      <p class="est-intro">Em paralelo à rede de cuidados, os atores participam no projecto em quatro níveis.</p>
 
       <div class="participacao">
         <ol class="part-niveis">
           <li class="part cor-savana">
             <p class="part-numero">1</p>
             <div>
-              <h3>Assistência directa</h3>
+              <h3>Ponto de cuidado: assistência directa aos utentes</h3>
               <p>Profissionais que prestam cuidados aos pacientes. Estes são os atores mais afectados pela inovação nesta fase do piloto. Mais até do que os próprios pacientes, neste primeiro momento.</p>
             </div>
           </li>
           <li class="part cor-ocre">
             <p class="part-numero">2</p>
             <div>
-              <h3>Gestão das unidades sanitárias</h3>
-              <p>Direcções e gestores dos centros de saúde e dos hospitais.</p>
+              <h3>Gestão das unidades sanitárias e pontos focais dos pólos</h3>
+              <p>Direcções e gestores dos centros de saúde e dos hospitais e representantes das administrações municipais.</p>
             </div>
           </li>
           <li class="part cor-terracota">
             <p class="part-numero">3</p>
             <div>
-              <h3>Implementação da inovação</h3>
-              <p>Pessoas envolvidas em:</p>
-              <ul class="part-funcoes">
-                <li>Desenho dos indicadores</li>
-                <li>Monitoria e avaliação</li>
-                <li>Desenvolvimento dos protocolos clínicos</li>
-                <li>Educação permanente</li>
-              </ul>
+              <h3>Hospitais terciários</h3>
+              <p>Hospitais de nível terciário responsáveis pelo atendimento de agravos e situações que exigem serviços e acções específicas para o tratamento destes pacientes.</p>
+            </div>
+          </li>
+          <li class="part cor-petroleo">
+            <p class="part-numero">4</p>
+            <div>
+              <h3>Desenho e implementação da inovação</h3>
+              <div class="part-grupos">
+                <div>
+                  <h4>Núcleo académico</h4>
+                  <p>Responsável pelo desenvolvimento das guias clínicas e protocolos terapêuticos, guias de referência e actividades formativas com os pontos de cuidado.</p>
+                </div>
+                <div>
+                  <h4>Implementação da inovação</h4>
+                  <p>Grupo responsável pelos estudos de implementação, gestão da implementação, monitoria, aprendizagem e avaliação.</p>
+                </div>
+              </div>
             </div>
           </li>
         </ol>
